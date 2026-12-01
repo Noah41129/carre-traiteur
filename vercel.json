@@ -63,25 +63,25 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "www.carre-traiteur.fr"
         }
       ],
-      "destination": "https://carre-traiteur.fr/:path*",
+      "destination": "https://carre-traiteur.fr/$1",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "carre-traiteur.vercel.app"
         }
       ],
-      "destination": "https://carre-traiteur.fr/:path*",
+      "destination": "https://carre-traiteur.fr/$1",
       "permanent": true
     },
     {
