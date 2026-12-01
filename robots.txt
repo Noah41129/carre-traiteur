@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://carre-traiteur.fr/sitemap.xml
