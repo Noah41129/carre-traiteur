@@ -1,0 +1,339 @@
+/* ═══════════════════════════════════════════════════════════
+   CARRÉ TRAITEUR — Page « Carte de Noël »
+   Reprend le dépliant de la cliente : rouge profond, liserés dorés,
+   petits carrés dorés, et le vert sapin du thème Noël du site.
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  --charcoal:   #13201A;   /* pied de page et bandeau cookies en vert sapin */
+  --cn-rouge:   #8A0F14;
+  --cn-rouge-2: #5E0B0F;
+  --cn-or:      #C9A46A;
+  --cn-or-clair:#E2C27A;
+  --cn-beige:   #EFE4CF;
+  --cn-creme:   #F8F3EA;
+  --cn-encre:   #2B1A15;
+}
+
+body.carte-noel { background: var(--cn-creme); color: var(--cn-encre); }
+html { scroll-behavior: smooth; }
+
+/* ─── Barre du haut ─── */
+.cn-top {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(19, 32, 26, 0.97);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(226, 194, 122, 0.25);
+}
+.cn-top-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+.cn-logo img { height: 40px; width: auto; border-radius: 8px; }
+.cn-retour {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+  transition: color 0.3s;
+}
+.cn-retour::before { content: '← '; }
+.cn-retour:hover { color: var(--cn-or-clair); }
+.cn-tel {
+  margin-left: auto;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--cn-or-clair);
+  border: 1px solid var(--cn-or);
+  padding: 0.5rem 1.1rem;
+  white-space: nowrap;
+  transition: background 0.3s, color 0.3s;
+}
+.cn-tel:hover { background: var(--cn-or); color: var(--cn-encre); }
+
+/* ─── Bandeau rouge ─── */
+.cn-hero {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  color: var(--cn-creme);
+  padding: 5.5rem 1.5rem 5rem;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 0%, rgba(255, 255, 255, 0.08), transparent 70%),
+    linear-gradient(180deg, var(--cn-rouge) 0%, #74090E 70%, var(--cn-rouge-2) 100%);
+}
+/* doubles liserés dorés, comme sur le dépliant */
+.cn-hero::before,
+.cn-hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 6px;
+  border-top: 1.5px solid var(--cn-or);
+  border-bottom: 1.5px solid var(--cn-or);
+  opacity: 0.85;
+}
+.cn-hero::before { top: 22px; }
+.cn-hero::after { bottom: 22px; }
+.cn-hero-inner { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; }
+.cn-surtitre {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--cn-or-clair);
+  margin-bottom: 1.2rem;
+}
+.cn-titre {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(3.2rem, 9vw, 6.2rem);
+  line-height: 1.02;
+  color: #FFF8EC;
+  text-shadow: 0 0 34px rgba(226, 194, 122, 0.35);
+  margin-bottom: 1rem;
+}
+/* petit carré doré au-dessus du titre, motif du dépliant */
+.cn-titre::before {
+  content: '';
+  display: block;
+  width: 14px;
+  height: 14px;
+  margin: 0 auto 1.4rem;
+  background: var(--cn-or);
+}
+.cn-accroche {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.6vw, 1.7rem);
+  color: var(--cn-or-clair);
+  margin-bottom: 2.4rem;
+}
+.cn-accroche svg { width: 0.55em; height: 0.55em; flex: none; }
+.cn-accroche span, .cn-titre { text-wrap: balance; }
+.cn-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+.cn-btn {
+  display: inline-block;
+  padding: 0.95rem 1.8rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.3s;
+}
+.cn-btn:hover { transform: translateY(-2px); }
+.cn-btn-or { background: var(--cn-or-clair); color: var(--cn-encre); border-color: var(--cn-or-clair); }
+.cn-btn-or:hover { background: #F0D592; }
+.cn-btn-ligne { color: #FFF8EC; border-color: rgba(255, 248, 236, 0.55); }
+.cn-btn-ligne:hover { background: rgba(255, 255, 255, 0.1); border-color: #FFF8EC; }
+.cn-btn-rouge { background: var(--cn-rouge); color: #FFF8EC; border-color: var(--cn-rouge); }
+.cn-btn-rouge:hover { background: var(--cn-rouge-2); }
+.cn-btn:focus-visible, .cn-sommaire a:focus-visible, .cn-tel:focus-visible, .cn-retour:focus-visible {
+  outline: 2px solid var(--cn-or-clair);
+  outline-offset: 3px;
+}
+
+/* Neige du bandeau */
+.cn-snow { position: absolute; inset: 0; pointer-events: none; }
+.cn-flake {
+  position: absolute;
+  top: -12px;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: #fff;
+  opacity: var(--o);
+  animation: cnFall var(--d) linear var(--del) infinite;
+}
+@keyframes cnFall {
+  0%   { transform: translate(0, 0); }
+  50%  { transform: translate(18px, 260px); }
+  100% { transform: translate(0, 560px); }
+}
+
+/* Carte passée (affiché après la date de fin) */
+.cn-fin {
+  max-width: 1100px;
+  margin: 1.5rem auto 0;
+  padding: 0.9rem 1.2rem;
+  background: var(--cn-beige);
+  border-left: 3px solid var(--cn-rouge);
+  font-size: 0.9rem;
+}
+
+/* ─── Sommaire des rubriques (reste visible en défilant) ─── */
+.cn-sommaire {
+  position: sticky;
+  top: 64px;
+  z-index: 40;
+  background: rgba(248, 243, 234, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(138, 15, 20, 0.12);
+}
+.cn-sommaire-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.8rem 2rem;
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.cn-sommaire a {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cn-rouge);
+  border: 1px solid rgba(138, 15, 20, 0.3);
+  border-radius: 999px;
+  padding: 0.45rem 0.95rem;
+  white-space: nowrap;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.cn-sommaire a:hover { background: var(--cn-rouge); color: #FFF8EC; border-color: var(--cn-rouge); }
+
+/* ─── La carte ─── */
+.cn-carte {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 4rem 2rem 2rem;
+  columns: 2;
+  column-gap: 5rem;
+}
+.cn-rubrique {
+  break-inside: avoid;
+  margin-bottom: 3.2rem;
+  scroll-margin-top: 140px;
+}
+.cn-rubrique h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.9rem;
+  color: var(--cn-rouge);
+  padding-bottom: 0.7rem;
+  margin-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(201, 164, 106, 0.6);
+}
+.cn-rubrique h2::before { content: ''; width: 10px; height: 10px; flex: none; background: var(--cn-or); }
+.cn-plat {
+  display: flex;
+  align-items: flex-end;
+  padding: 0.62rem 0;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+.cn-nom { flex: 0 1 auto; font-weight: 400; }
+.cn-points {
+  flex: 1 0 1.4rem;
+  margin: 0 0.55rem 0.38em;
+  border-bottom: 2px dotted rgba(138, 15, 20, 0.28);
+}
+.cn-prix {
+  flex: none;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--cn-rouge);
+  font-variant-numeric: tabular-nums;
+}
+.cn-prix small { font-size: 0.78em; font-weight: 500; color: #7A6A60; }
+
+/* ─── Comment commander ─── */
+.cn-commander {
+  max-width: 1120px;
+  margin: 0 auto 5rem;
+  padding: 3.2rem 2rem;
+  text-align: center;
+  background: var(--cn-beige);
+  border-top: 3px solid var(--cn-rouge);
+}
+.cn-commander h2 {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 2rem;
+  color: var(--cn-rouge);
+  margin-bottom: 2rem;
+}
+.cn-infos { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2.2rem; }
+.cn-info { background: #fff; padding: 1.6rem 2.4rem; min-width: 240px; border-top: 2px solid var(--cn-or); }
+.cn-info h3 {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cn-rouge);
+  margin-bottom: 0.8rem;
+}
+.cn-info p { font-size: 1rem; line-height: 1.7; }
+.cn-info a { font-size: 1.35rem; font-weight: 600; color: var(--cn-encre); letter-spacing: 0.04em; }
+.cn-info a:hover { color: var(--cn-rouge); }
+
+/* ─── Mobile ─── */
+@media (max-width: 900px) {
+  .cn-carte { columns: 1; padding-top: 3rem; }
+}
+@media (max-width: 680px) {
+  .cn-top-inner { padding: 0 1rem; height: 58px; gap: 1rem; }
+  .cn-logo img { height: 34px; }
+  .cn-retour { display: none; }
+  .cn-sans-mobile { display: none; }
+  .cn-surtitre { letter-spacing: 0.22em; }
+  .cn-accroche { gap: 0.5em; }
+  .cn-tel { padding: 0.45rem 0.8rem; font-size: 0.75rem; }
+  .cn-hero { padding: 4.2rem 1.2rem 4rem; }
+  .cn-hero::before { top: 16px; }
+  .cn-hero::after { bottom: 16px; }
+  .cn-actions { flex-direction: column; align-items: center; }
+  .cn-actions .cn-btn { width: 100%; max-width: 320px; text-align: center; }
+  .cn-sommaire { top: 58px; }
+  /* une seule ligne qui défile au doigt */
+  .cn-sommaire-inner { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 0.7rem 1rem; scrollbar-width: none; }
+  .cn-sommaire-inner::-webkit-scrollbar { display: none; }
+  .cn-carte { padding: 2.4rem 1rem 1rem; }
+  .cn-rubrique { margin-bottom: 2.6rem; scroll-margin-top: 120px; }
+  .cn-rubrique h2 { font-size: 1.55rem; }
+  .cn-plat { font-size: 0.92rem; }
+  .cn-commander { margin: 0 1rem 3rem; padding: 2.4rem 1.2rem; }
+  .cn-commander h2 { font-size: 1.6rem; }
+  .cn-info { min-width: 0; width: 100%; padding: 1.3rem 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cn-flake { animation: none; display: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ─── Impression : la carte seule, sur fond blanc ─── */
+@media print {
+  .cn-top, .cn-sommaire, .cn-snow, .cn-actions, .cn-commander .cn-btn, #footer, #cookie-banner { display: none !important; }
+  body.carte-noel { background: #fff; }
+  .cn-hero { background: none; color: #000; padding: 1rem 0; }
+  .cn-hero::before, .cn-hero::after { display: none; }
+  .cn-titre { color: #000; text-shadow: none; font-size: 2.6rem; }
+  .cn-accroche, .cn-surtitre { color: #444; }
+  .cn-carte { padding: 1rem 0; column-gap: 2.5rem; }
+  .cn-rubrique { margin-bottom: 1.4rem; }
+  .cn-commander { background: none; border-top: 1px solid #999; margin: 0; padding: 1rem 0; }
+}

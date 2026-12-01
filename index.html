@@ -106,7 +106,7 @@ h1,h2,h3,h4{font-family:var(--font-serif);font-weight:400;line-height:1.2}
       // nom, début (inclus), fin (exclue), version des fichiers, police Google en plus
       var THEMES = [
         ['halloween', null, new Date(2026, 10, 3), 2, 'family=Creepster'],
-        ['noel', new Date(2026, 11, 1), new Date(2027, 0, 3), 2, null]
+        ['noel', new Date(2026, 11, 1), new Date(2027, 0, 3), 3, null]
       ];
       var q = new URLSearchParams(location.search), now = new Date(), theme = null;
       THEMES.forEach(function (t) { if (!theme && q.get(t[0]) === '1') theme = t; });

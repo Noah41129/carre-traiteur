@@ -94,6 +94,27 @@
     fallLayers.forEach(l => l.style.setProperty('--fall', `${l.offsetHeight + 24}px`));
   }
 
+  // Encart « Carte de Noël » glissé sous le hero (sans classe .reveal : main.js ne surveille pas les ajouts)
+  const CARTE = 'carte-de-noel.html';
+  const CARTE_EXTRAITS = ['Foie gras de canard Maison', 'Pain surprise aux 3 saumons', 'Boudin blanc truffé',
+    'Pithiviers de Noël', 'Lotte à l’américaine', 'Pavé de biche aux griottes'];
+  function carteSection() {
+    const s = document.createElement('section');
+    s.id = 'carte-noel';
+    s.className = 'nl-carte';
+    s.innerHTML =
+      '<div class="container"><div class="nl-carte-card">' +
+        '<p class="section-label">Carte de Noël</p>' +
+        '<h2 class="section-title">Pensez à vos commandes<br><em>de fin d’année</em></h2>' +
+        `<ul class="nl-carte-plats">${CARTE_EXTRAITS.map(p => `<li>${p}</li>`).join('')}</ul>` +
+        '<div class="nl-carte-actions">' +
+          `<a href="${CARTE}" class="btn btn-gold">Voir la carte complète</a>` +
+          '<a href="tel:0238626881" class="btn nl-btn-tel">Commander : 02 38 62 68 81</a>' +
+        '</div>' +
+      '</div></div>';
+    return s;
+  }
+
   function init() {
     const hero = document.getElementById('hero');
     if (hero) {
@@ -131,7 +152,26 @@
         ribbon.innerHTML = `${SPARKLE_SVG}<span class="txt">Joyeuses fêtes</span>${SPARKLE_SVG}`;
         eyebrow.before(ribbon);
       }
+
+      // Pendant les fêtes, le bouton principal mène à la carte de Noël
+      const cta = hero.querySelector('.hero-actions .btn-gold');
+      if (cta) {
+        cta.href = CARTE;
+        cta.textContent = 'Voir notre carte de Noël';
+      }
+      hero.after(carteSection());
     }
+
+    // Lien vers la carte dans le menu (mobile et grands écrans) et dans le pied de page
+    const navList = document.getElementById('nav-links');
+    if (navList) {
+      const li = document.createElement('li');
+      li.className = 'nl-nav-carte';
+      li.innerHTML = `<a href="${CARTE}">Carte de Noël</a>`;
+      navList.prepend(li);
+    }
+    const footerNav = document.querySelector('.footer-nav:not(.footer-legal)');
+    if (footerNav) footerNav.insertAdjacentHTML('afterbegin', `<a href="${CARTE}">Carte de Noël</a>`);
 
     deco('notre-histoire', bauble('gold', 'right:78px;--sw:3.4s'));
     deco('savoir-faire', flakes(18) + sparkle('right:7%;top:3rem;width:16px;height:16px'));

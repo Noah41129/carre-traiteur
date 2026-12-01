@@ -261,6 +261,55 @@ html.noel { scroll-padding-top: 72px; }
           mask: url('../images/noel/flocon.svg') center / contain no-repeat;
 }
 
+/* ─── ENCART « CARTE DE NOËL » SOUS LE HERO ─── */
+/* même fond que la neige du paysage, pour que le hero s'y fonde */
+.nl-carte { background: var(--off-white); padding: 3.5rem 0 1rem; }
+.nl-carte-card {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 3rem 3rem 2.6rem;
+  text-align: center;
+  background: #fff;
+  border: 1px solid rgba(148, 112, 31, 0.35);
+  box-shadow: 0 18px 50px rgba(19, 32, 26, 0.08);
+}
+/* double liseré doré intérieur, comme sur le dépliant de la boutique */
+.nl-carte-card::before { content: ''; position: absolute; inset: 8px; border: 1px solid rgba(148, 112, 31, 0.22); pointer-events: none; }
+/* brin de houx posé sur le coin */
+.nl-carte-card::after {
+  content: '';
+  position: absolute;
+  top: -20px;
+  right: -16px;
+  width: 100px;
+  height: 100px;
+  background: url('../images/noel/houx.svg') no-repeat 0 0 / contain;
+  transform: scaleX(-1);
+  pointer-events: none;
+}
+.nl-carte-card .section-label { margin-bottom: 1rem; }
+.nl-carte-card .section-title { margin-bottom: 1.6rem; }
+.nl-carte-plats { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.55rem 0.7rem; max-width: 720px; margin: 0 auto 2.2rem; }
+.nl-carte-plats li {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--nl-red);
+  background: rgba(142, 27, 42, 0.05);
+  border: 1px solid rgba(142, 27, 42, 0.18);
+  border-radius: 999px;
+  padding: 0.4rem 0.95rem;
+}
+.nl-carte-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.noel .nl-btn-tel { background: transparent; color: var(--charcoal); border-color: rgba(19, 32, 26, 0.35); }
+.noel .nl-btn-tel:hover { background: var(--charcoal); color: #fff; border-color: var(--charcoal); }
+
+/* Lien « Carte de Noël » du menu : seulement là où il y a la place (grands écrans, menu mobile) */
+.nl-nav-carte { display: none; }
+@media (min-width: 1280px) { .nl-nav-carte { display: list-item; } }
+.noel .nav-links .nl-nav-carte a { color: var(--gold-light); }
+
 /* ─── RESPONSIVE ─── */
 @media (max-width: 960px) {
   .nl-skyline { height: max(110px, 11.67vw); }
@@ -286,6 +335,13 @@ html.noel { scroll-padding-top: 72px; }
   .noel #prix-remporte::before,
   .noel #contact::before { width: 104px; height: 104px; }
   .nl-ribbon { margin-bottom: 0.8rem; }
+  .nl-nav-carte { display: list-item; }
+  .nl-carte { padding: 2.2rem 0 0.5rem; }
+  .nl-carte-card { padding: 2.4rem 1.2rem 2rem; }
+  .nl-carte-card::after { width: 66px; height: 66px; top: -14px; right: -8px; }
+  .nl-carte-plats li { font-size: 0.9rem; }
+  .nl-carte-actions { flex-direction: column; align-items: center; }
+  .nl-carte-actions .btn { width: 100%; max-width: 300px; text-align: center; }
 }
 
 /* Mouvements réduits : décor figé */
